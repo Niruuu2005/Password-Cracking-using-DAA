@@ -1,0 +1,43 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 170-250-215
+127.0.0.1 - - [15/Apr/2026 13:05:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:05:22] "POST /api/simulate HTTP/1.1" 500 -
+127.0.0.1 - - [15/Apr/2026 13:05:22] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:05:33] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:05:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:05:53] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:10:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:10:37] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:10:37] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:10:39] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [15/Apr/2026 13:10:43] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:14:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:19:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:19:42] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:19:42] "GET /app.js HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\npati\\OneDrive\\Documents\\SEM - 6\\DAA\\Mini Project\\backend\\app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 170-250-215
+127.0.0.1 - - [15/Apr/2026 13:27:07] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:27:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:29:19] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 13:31:03] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:05:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:05:40] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:05:40] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:05:45] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [15/Apr/2026 14:05:45] "GET /styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [15/Apr/2026 14:05:45] "GET /app.js HTTP/1.1" 304 -
+127.0.0.1 - - [15/Apr/2026 14:05:52] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:07:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:08:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:09:00] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 14:09:00] "GET /app.js HTTP/1.1" 304 -
+127.0.0.1 - - [15/Apr/2026 14:09:00] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [15/Apr/2026 14:09:02] "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [15/Apr/2026 15:24:30] "POST /api/simulate HTTP/1.1" 200 -

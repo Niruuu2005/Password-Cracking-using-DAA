@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassBound Access</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="login-stage">
+            <div class="card login-card">
+                <div class="topline">
+                    <span class="badge">Local Mock Auth Flow</span>
+                    <span class="signal" id="signal-indicator" data-tone="idle">IDLE</span>
+                </div>
+
+                <h1>Secure Access Portal</h1>
+                <p class="intro">
+                    Generated candidates are injected into the password field below and submitted
+                    one by one against the local simulator queue.
+                </p>
+
+                <form id="login-form" class="login-form">
+                    <label>
+                        Username
+                        <input type="text" id="username" value="operator@passbound.local" autocomplete="username">
+                    </label>
+
+                    <label>
+                        Password
+                        <input
+                            type="text"
+                            id="loginPassword"
+                            class="codeish"
+                            autocomplete="current-password"
+                            autocapitalize="off"
+                            autocorrect="off"
+                            spellcheck="false"
+                            placeholder="Waiting for replay queue"
+                        >
+                    </label>
+
+                    <div class="button-row">
+                        <button type="submit" id="login-submit">Submit Current Password</button>
+                    </div>
+                </form>
+
+                <div class="login-meta">
+                    <div class="meta-block">
+                        <span>Replay Mode</span>
+                        <strong id="replay-mode-label">Idle</strong>
+                    </div>
+                    <div class="meta-block">
+                        <span>Attempt</span>
+                        <strong id="attempt-counter">0 / 0</strong>
+                    </div>
+                    <div class="meta-block">
+                        <span>Last Result</span>
+                        <strong id="last-result" data-tone="idle">No submissions yet</strong>
+                    </div>
+                    <div class="meta-block">
+                        <span>Crack Status</span>
+                        <strong id="crack-status" data-tone="idle">Not started</strong>
+                    </div>
+                </div>
+
+                <div class="status-box">
+                    <h2>Execution Status</h2>
+                    <p id="status-message">Configure a scenario and start replay.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="control-stage">
+            <div class="card control-card">
+                <div class="section-head">
+                    <h2>Replay Control</h2>
+                    <p>Generate a candidate queue, choose the replay order, then drive the local login form automatically.</p>
+                </div>
+
+                <form id="simulation-form" class="control-form">
+                    <div class="grid two-columns">
+                        <label>
+                            Target Password
+                            <input type="text" id="targetPassword" value="b1a2" required>
+                        </label>
+
+                        <label>
+                            Replay Order
+                            <select id="replayMode">
+                                <option value="heuristic">Heuristic traversal</option>
+                                <option value="alphabetical">Alphabetical traversal</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="grid two-columns">
+                        <label>
+                            Password Length
+                            <input type="number" id="length" value="4" min="1" required>
+                        </label>
+
+                        <label>
+                            Top-K
+                            <input type="number" id="topK" value="10" min="1" required>
+                        </label>
+                    </div>
+
+                    <label>
+                        Charset
+                        <input type="text" id="charset" value="abc12" required>
+                    </label>
+
+                    <label>
+                        Weights
+                        <input type="text" id="weights" value="a:9,1:8,b:7,2:6,c:4">
+                    </label>
+
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="mustHaveLetter" checked> Must contain a letter</label>
+                        <label><input type="checkbox" id="mustHaveDigit" checked> Must contain a digit</label>
+                        <label><input type="checkbox" id="firstMustBeLetter" checked> First character must be a letter</label>
+                        <label><input type="checkbox" id="noAdjacentEqual" checked> No adjacent equal characters</label>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit" id="start-replay">Generate Queue and Replay</button>
+                        <button type="button" id="load-demo">Load Baseline</button>
+                        <button type="button" id="stop-replay" class="button-secondary">Stop Replay</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card summary-card">
+                <div class="section-head">
+                    <h2>Queue Summary</h2>
+                    <p id="queue-note">No queue generated yet.</p>
+                </div>
+
+                <div class="grid stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">Alphabetical Attempts</span>
+                        <strong id="attemptsAlphabetical">-</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Heuristic Attempts</span>
+                        <strong id="attemptsHeuristic">-</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Search Space Upper Bound</span>
+                        <strong id="searchSpaceUpperBound">-</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Target in Top-K</span>
+                        <strong id="targetInTopK">-</strong>
+                    </div>
+                </div>
+
+                <div class="notes-grid">
+                    <div class="note-panel">
+                        <h3>Complexity</h3>
+                        <p id="complexityNote">Pending analysis.</p>
+                    </div>
+                    <div class="note-panel">
+                        <h3>Classification</h3>
+                        <p id="classificationNote">Pending analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card full-width log-card">
+            <div class="section-head">
+                <h2>Submission Log</h2>
+                <p>Each row is a local mock submission produced by the generated replay queue.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attempt</th>
+                        <th>Password</th>
+                        <th>Mode</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="attempt-log-body">
+                    <tr class="empty-row">
+                        <td colspan="4">No submissions yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
